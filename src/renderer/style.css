@@ -1,0 +1,282 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0f0f1a;
+  --surface:  #1a1a2e;
+  --card:     #16213e;
+  --border:   #2a2a4a;
+  --accent:   #7c6aff;
+  --accent2:  #e040fb;
+  --text:     #e8e8f0;
+  --muted:    #8888aa;
+  --success:  #4caf7d;
+  --radius:   12px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app { display: flex; flex-direction: column; height: 100vh; }
+
+/* ── Header ── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+header h1 {
+  font-size: 17px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.rife-badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--border);
+  color: var(--muted);
+}
+.rife-badge.ok   { background: rgba(76,175,125,0.15); color: var(--success); }
+.rife-badge.warn { background: rgba(255,160,0,0.12); color: #ffa040; }
+
+/* ── Main Layout ── */
+main {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+/* ── Left Panel ── */
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.dropzone {
+  position: relative;
+  flex: 1;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color .2s, background .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+}
+.dropzone:hover, .dropzone.drag-over {
+  border-color: var(--accent);
+  background: rgba(124,106,255,.06);
+}
+
+.dropzone-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.dropzone-inner svg { width: 40px; height: 40px; }
+.dropzone-inner p { text-align: center; line-height: 1.6; }
+.dropzone-inner span { color: var(--accent); font-weight: 600; }
+
+#gif-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#gif-preview.hidden { display: none; }
+
+.gif-meta {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gif-meta.hidden { display: none; }
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.meta-row span { color: var(--muted); }
+.meta-row strong { color: var(--text); }
+
+/* ── Right Panel ── */
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+}
+
+.settings-card, .progress-card, .done-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.settings-card h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 18px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.field > span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.fps-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.fps-row input[type=number] {
+  width: 80px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.fps-presets { display: flex; gap: 6px; }
+.fps-presets button {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all .15s;
+}
+.fps-presets button.active,
+.fps-presets button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dir-row {
+  display: flex;
+  gap: 8px;
+}
+.dir-row input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: default;
+}
+.dir-row button, #btn-select-dir {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color .15s;
+}
+.dir-row button:hover { border-color: var(--accent); }
+
+.estimate {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.estimate.hidden { display: none; }
+.estimate strong { color: var(--accent); }
+
+.btn-convert {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+.btn-convert:disabled { opacity: .35; cursor: not-allowed; }
+.btn-convert:not(:disabled):hover { opacity: .88; }
+
+/* ── Progress ── */
+.progress-card.hidden, .done-card.hidden { display: none; }
+
+.progress-bar-wrap {
+  background: var(--bg);
+  border-radius: 6px;
+  height: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 6px;
+  width: 0%;
+  transition: width .3s ease;
+}
+
+.progress-msg { color: var(--muted); font-size: 13px; }
+
+/* ── Done ── */
+.done-card { display: flex; flex-direction: column; gap: 12px; }
+.done-card p { color: var(--success); font-weight: 500; }
+#btn-open-folder {
+  align-self: flex-start;
+  background: rgba(76,175,125,.12);
+  border: 1px solid var(--success);
+  border-radius: 8px;
+  color: var(--success);
+  padding: 8px 18px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background .15s;
+}
+#btn-open-folder:hover { background: rgba(76,175,125,.2); }

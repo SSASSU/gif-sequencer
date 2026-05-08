@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' file: data: blob:">
+  <title>GIF Sequencer</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>GIF Sequencer</h1>
+      <span class="rife-badge" id="rife-badge">RIFE 확인 중...</span>
+    </header>
+
+    <main>
+      <!-- 왼쪽: 드롭존 + 미리보기 -->
+      <section class="left-panel">
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-inner" id="dropzone-inner">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 4v28M12 20l12 12 12-12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="36" width="36" height="6" rx="2" stroke="currentColor" stroke-width="3"/></svg>
+            <p>GIF를 드래그하거나<br><span>클릭해서 선택</span></p>
+          </div>
+          <img id="gif-preview" class="hidden" alt="preview" />
+        </div>
+
+        <div class="gif-meta hidden" id="gif-meta">
+          <div class="meta-row"><span>크기</span><strong id="meta-size">—</strong></div>
+          <div class="meta-row"><span>프레임</span><strong id="meta-frames">—</strong></div>
+          <div class="meta-row"><span>재생시간</span><strong id="meta-dur">—</strong></div>
+          <div class="meta-row"><span>원본 FPS</span><strong id="meta-fps">—</strong></div>
+        </div>
+      </section>
+
+      <!-- 오른쪽: 설정 + 실행 -->
+      <section class="right-panel">
+        <div class="settings-card">
+          <h2>변환 설정</h2>
+
+          <label class="field">
+            <span>목표 FPS</span>
+            <div class="fps-row">
+              <input type="number" id="target-fps" value="60" min="24" max="120" step="1" />
+              <div class="fps-presets">
+                <button data-fps="30">30</button>
+                <button data-fps="60" class="active">60</button>
+                <button data-fps="120">120</button>
+              </div>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>출력 폴더</span>
+            <div class="dir-row">
+              <input type="text" id="output-dir" placeholder="출력 폴더를 선택하세요" readonly />
+              <button id="btn-select-dir">변경</button>
+            </div>
+          </label>
+
+          <div class="estimate hidden" id="estimate">
+            예상 출력: <strong id="est-frames">—</strong>프레임
+            (<strong id="est-passes">—</strong>패스)
+          </div>
+
+          <button class="btn-convert" id="btn-convert" disabled>변환 시작</button>
+        </div>
+
+        <!-- 진행률 -->
+        <div class="progress-card hidden" id="progress-card">
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <p class="progress-msg" id="progress-msg">준비 중...</p>
+        </div>
+
+        <!-- 완료 -->
+        <div class="done-card hidden" id="done-card">
+          <p id="done-msg"></p>
+          <button id="btn-open-folder">출력 폴더 열기</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

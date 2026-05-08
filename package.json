@@ -1,0 +1,23 @@
+{
+  "name": "gif-sequencer",
+  "version": "0.1.0",
+  "description": "GIF → 60fps PNG 시퀀스 변환기 (RIFE AI 보간)",
+  "main": "dist/main/index.js",
+  "author": "obsolete-series",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build"
+  },
+  "dependencies": {
+    "gifuct-js": "^2.1.2",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/pngjs": "^6.0.5",
+    "electron": "^31.0.0",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.4.5"
+  }
+}
